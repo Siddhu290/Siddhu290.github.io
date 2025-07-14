@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddharth More - Python Developer & Data Science Portfolio</title>
+    <meta name="description" content="Portfolio of Siddharth More - Aspiring Python Developer, Data Science Enthusiast, and AI/ML Specialist with expertise in Django, ERP solutions, and machine learning projects">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    
+    <!-- Typed.js -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-blue': '#00f3ff',
+                        'neon-purple': '#8b5cf6',
+                        'neon-pink': '#f472b6',
+                        'dark-bg': '#0f0f0f',
+                        'dark-card': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        'space': ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%': { boxShadow: '0 0 20px rgba(0, 243, 255, 0.5)' },
+                            '100%': { boxShadow: '0 0 40px rgba(0, 243, 255, 0.8)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-space bg-white dark:bg-dark-bg text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-dark-bg/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                        DevPortfolio
+                    </h1>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="nav-link">Home</a>
+                        <a href="#about" class="nav-link">About</a>
+                        <a href="#experience" class="nav-link">Experience</a>
+                        <a href="#projects" class="nav-link">GitHub Repos</a>
+                        <a href="projects.html" class="nav-link">All Projects</a>
+                        <a href="#edge-extensions" class="nav-link">Featured Projects</a>
+                        <a href="blog.html" class="nav-link">Blog</a>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-gray-200 dark:bg-gray-700">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-dark-bg border-t border-gray-200 dark:border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="mobile-nav-link">Home</a>
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#experience" class="mobile-nav-link">Experience</a>
+                <a href="#projects" class="mobile-nav-link">GitHub Repos</a>
+                <a href="projects.html" class="mobile-nav-link">All Projects</a>
+                <a href="#edge-extensions" class="mobile-nav-link">Featured Projects</a>
+                <a href="blog.html" class="mobile-nav-link">Blog</a>
+                <a href="contact.html" class="mobile-nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Animated Background -->
+        <div id="particles-container" class="absolute inset-0 z-0"></div>
+        
+        <!-- 3D Scene Container -->
+        <div id="three-container" class="absolute inset-0 z-10"></div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-20 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="space-y-8">
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold">
+                    <span class="block bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent animate-pulse-glow">
+                        Hi, I'm Siddharth
+                    </span>
+                    <span class="block bg-gradient-to-r from-neon-pink via-neon-purple to-neon-blue bg-clip-text text-transparent">
+                        Python Developer
+                    </span>
+                </h1>
+                
+                <div class="text-xl sm:text-2xl lg:text-3xl text-gray-600 dark:text-gray-300 h-20">
+                    <span id="typed-text"></span>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#edge-extensions" class="cta-button primary">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Explore Projects
+                    </a>
+                    <a href="https://github.com/Siddhu290" target="_blank" class="cta-button secondary">
+                        <i class="fab fa-github mr-2"></i>
+                        View GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+            <div class="animate-bounce-slow">
+                <i class="fas fa-chevron-down text-2xl text-neon-blue"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Aspiring Python Developer | Data Science Enthusiast</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="prose prose-lg dark:prose-invert">
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            I'm Siddharth More, an Aspiring Python Developer and Data Science Enthusiast who recently completed 
+                            B.E. in Artificial Intelligence and Data Science at MET Institute of Engineering, Nashik (July 2025). 
+                            With a strong foundation in Python, machine learning, and data analytics, I create intelligent 
+                            solutions that bridge technology with real-world applications.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Currently working as a Techno Functional Consultant at Indiba Business Solutions, I specialize 
+                            in ERP solutions using Frappe and ERPNext. My diverse project portfolio includes emotion-aware 
+                            chatbots, web applications for food delivery and clothing rental platforms, and comprehensive 
+                            machine learning implementations, showcasing my passion for innovative problem-solving.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            My technical expertise spans full-stack development, AI/ML algorithms, and business automation 
+                            solutions. I'm passionate about creating user-centric applications that solve real-world problems 
+                            while maintaining clean, efficient code and modern development practices.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                    <!-- Tech Stack Icons -->
+                    <div class="tech-card" data-tech="Python">
+                        <i class="fab fa-python text-blue-400"></i>
+                        <span>Python</span>
+                    </div>
+                    <div class="tech-card" data-tech="Django">
+                        <i class="fab fa-python text-green-600"></i>
+                        <span>Django</span>
+                    </div>
+                    <div class="tech-card" data-tech="Machine Learning">
+                        <i class="fas fa-brain text-purple-500"></i>
+                        <span>Machine Learning</span>
+                    </div>
+                    <div class="tech-card" data-tech="Data Science">
+                        <i class="fas fa-chart-line text-green-500"></i>
+                        <span>Data Science</span>
+                    </div>
+                    <div class="tech-card" data-tech="SQL">
+                        <i class="fas fa-database text-blue-500"></i>
+                        <span>SQL</span>
+                    </div>
+                    <div class="tech-card" data-tech="HTML/CSS">
+                        <i class="fab fa-html5 text-orange-500"></i>
+                        <span>HTML/CSS</span>
+                    </div>
+                    <div class="tech-card" data-tech="JavaScript">
+                        <i class="fab fa-js-square text-yellow-500"></i>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="tech-card" data-tech="React">
+                        <i class="fab fa-react text-blue-400"></i>
+                        <span>React</span>
+                    </div>
+                    <div class="tech-card" data-tech="Git">
+                        <i class="fab fa-git-alt text-red-500"></i>
+                        <span>Git</span>
+                    </div>
+                    <div class="tech-card" data-tech="OpenCV">
+                        <i class="fas fa-eye text-red-500"></i>
+                        <span>OpenCV</span>
+                    </div>
+                    <div class="tech-card" data-tech="ERPNext">
+                        <i class="fas fa-cogs text-gray-600"></i>
+                        <span>ERPNext</span>
+                    </div>
+                    <div class="tech-card" data-tech="Frappe">
+                        <i class="fas fa-code text-purple-600"></i>
+                        <span>Frappe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="py-20 bg-white dark:bg-dark-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">Experience & Education</h2>
+                <p class="section-subtitle">Professional journey and academic background</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Experience -->
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Experience</h3>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border-l-4 border-neon-blue">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Techno Functional Consultant</h4>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Mar 2025 - Present</span>
+                        </div>
+                        <p class="text-neon-blue font-medium mb-2">Indiba Business Solutions, On-Site</p>
+                        <ul class="text-gray-600 dark:text-gray-300 space-y-1">
+                            <li>• Developed and deployed ERP solutions using Frappe and ERPNext for manufacturing clients</li>
+                            <li>• Bridged technical implementation with business workflows by gathering requirements and managing custom modules</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border-l-4 border-neon-purple">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Data Analytics Intern</h4>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Jun 2024 - Aug 2024</span>
+                        </div>
+                        <p class="text-neon-purple font-medium mb-2">IBM SkillsBuild, Virtual</p>
+                        <ul class="text-gray-600 dark:text-gray-300 space-y-1">
+                            <li>• Conducted data preprocessing, feature engineering, and visual analytics on real-world datasets</li>
+                            <li>• Created predictive models for business insight generation and reporting</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Education -->
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Education</h3>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border-l-4 border-neon-pink">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Bachelor of Engineering</h4>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Aug 2021 - Jul 2025 (Completed)</span>
+                        </div>
+                        <p class="text-neon-pink font-medium mb-2">MET Institute of Engineering, Nashik, Maharashtra</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-2">Artificial Intelligence and Data Science</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-2"><strong>CGPA:</strong> 7.60 / 10.00</p>
+                        <p class="text-gray-600 dark:text-gray-300"><em>Technical Head, AISA – Student Association of AI & Data Science</em></p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border-l-4 border-blue-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Higher Secondary Certificate (HSC)</h4>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Completed</span>
+                        </div>
+                        <p class="text-blue-500 font-medium mb-2">PVP Jr College, Loni</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-2"><strong>Percentage:</strong> 79%</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border-l-4 border-green-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Secondary School Certificate (SSC)</h4>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">Completed</span>
+                        </div>
+                        <p class="text-green-500 font-medium mb-2">Pravara Public School</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-2"><strong>Percentage:</strong> 71%</p>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            <strong>Special Achievements:</strong> Mathematics - 94/100, Science - 93/100
+                        </p>
+                    </div>
+                    
+                    <!-- Certifications -->
+                    <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border-l-4 border-green-500">
+                        <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Certifications</h4>
+                        <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+                            <li>• <strong>Machine Learning Training</strong> - Symbiosis Skills and Professional University (2024)</li>
+                            <li>• Python Programming • SQL • Python Libraries for Data Science</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white dark:bg-dark-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">GitHub Repositories</h2>
+                <p class="section-subtitle">Latest repositories from GitHub API</p>
+            </div>
+            
+            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projects will be loaded dynamically -->
+                <div class="project-skeleton"></div>
+                <div class="project-skeleton"></div>
+                <div class="project-skeleton"></div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://github.com/Siddhu290?tab=repositories" target="_blank" class="cta-button secondary">
+                    <i class="fab fa-github mr-2"></i>
+                    View All Repositories
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edge Extensions Section -->
+    <section id="edge-extensions" class="py-20 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Innovative solutions and comprehensive project showcase</p>
+            </div>
+            
+            <div class="space-y-20">
+                <!-- First Project - Left Aligned -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <div class="inline-flex items-center px-3 py-1 bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-200 rounded-full text-sm">
+                            <i class="fas fa-heart mr-2"></i>
+                            AI/Machine Learning
+                        </div>
+                        <h3 class="text-3xl font-bold">Mood Mate - Emotion-Aware Chatbot</h3>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Advanced emotion-aware chatbot using facial expression detection and sentiment analysis. Built with Python, OpenCV, NLP, Django, and MongoDB to provide personalized mental wellness support with user mood tracking.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/Siddhu290/Mood_Mate" target="_blank" class="cta-button primary">
+                                <i class="fab fa-github mr-2"></i>
+                                View Project
+                            </a>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fab fa-python mr-1"></i>
+                                    Python
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-brain mr-1"></i>
+                                    AI/ML
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-100 to-purple-100 dark:from-pink-900 dark:to-purple-900 rounded-2xl p-8 text-center">
+                        <i class="fas fa-heart text-6xl text-pink-500 mb-4"></i>
+                        <h4 class="text-xl font-semibold mb-2">Emotional Intelligence</h4>
+                        <p class="text-gray-600 dark:text-gray-300">AI that understands and responds to human emotions</p>
+                    </div>
+                </div>
+
+                <!-- Second Project - Right Aligned -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="bg-gradient-to-br from-blue-100 to-green-100 dark:from-blue-900 dark:to-green-900 rounded-2xl p-8 text-center order-2 lg:order-1">
+                        <i class="fas fa-chart-line text-6xl text-blue-500 mb-4"></i>
+                        <h4 class="text-xl font-semibold mb-2">Financial Management</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Smart budgeting with visual analytics and alerts</p>
+                    </div>
+                    <div class="space-y-6 order-1 lg:order-2">
+                        <div class="inline-flex items-center px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            Web Development
+                        </div>
+                        <h3 class="text-3xl font-bold">Personal Finance Tracker</h3>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Comprehensive budget management application built with Django framework featuring categorized expense tracking, interactive Chart.js visualizations, and intelligent savings alert notifications with SQLite database.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/Siddhu290/Personal-Finance-Tracker" target="_blank" class="cta-button primary">
+                                <i class="fab fa-github mr-2"></i>
+                                View Project
+                            </a>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fab fa-python mr-1"></i>
+                                    Django
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-chart-bar mr-1"></i>
+                                    Chart.js
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Third Project - Left Aligned -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <div class="inline-flex items-center px-3 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 rounded-full text-sm">
+                            <i class="fas fa-utensils mr-2"></i>
+                            Web Development
+                        </div>
+                        <h3 class="text-3xl font-bold">Nextlevel Foodies - Food Delivery Platform</h3>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Modern food delivery platform featuring user-friendly interface, real-time ordering system, and comprehensive restaurant management. Built with responsive design and intuitive user experience for seamless food ordering and delivery management.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/Siddhu290/Nextlevel-foodies" target="_blank" class="cta-button primary">
+                                <i class="fab fa-github mr-2"></i>
+                                View Project
+                            </a>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fab fa-html5 mr-1"></i>
+                                    Frontend
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-utensils mr-1"></i>
+                                    Food Tech
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-100 to-red-100 dark:from-orange-900 dark:to-red-900 rounded-2xl p-8 text-center">
+                        <i class="fas fa-utensils text-6xl text-orange-500 mb-4"></i>
+                        <h4 class="text-xl font-semibold mb-2">Food Delivery</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Modern platform for seamless food ordering</p>
+                    </div>
+                </div>
+
+                <!-- Fourth Project - Right Aligned -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900 dark:to-pink-900 rounded-2xl p-8 text-center order-2 lg:order-1">
+                        <i class="fas fa-tshirt text-6xl text-purple-500 mb-4"></i>
+                        <h4 class="text-xl font-semibold mb-2">Fashion Rental</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Sustainable fashion through rental platform</p>
+                    </div>
+                    <div class="space-y-6 order-1 lg:order-2">
+                        <div class="inline-flex items-center px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm">
+                            <i class="fas fa-tshirt mr-2"></i>
+                            Full-Stack Development
+                        </div>
+                        <h3 class="text-3xl font-bold">Online Cloth Rental Website</h3>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Full-stack clothing rental platform enabling users to rent fashionable clothes with comprehensive booking system, user management, and payment integration. Promotes sustainable fashion consumption through an accessible rental marketplace.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/Siddhu290/online-cloth-rental-website" target="_blank" class="cta-button primary">
+                                <i class="fab fa-github mr-2"></i>
+                                View Project
+                            </a>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-code mr-1"></i>
+                                    Full-Stack
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-tshirt mr-1"></i>
+                                    E-commerce
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fifth Project - Left Aligned -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <div class="inline-flex items-center px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm">
+                            <i class="fas fa-brain mr-2"></i>
+                            Machine Learning/AI
+                        </div>
+                        <h3 class="text-3xl font-bold">Machine Learning Projects Collection</h3>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Comprehensive collection of machine learning algorithms, data analysis projects, and AI implementations. Features various ML techniques using Python, scikit-learn, and deep learning frameworks for solving real-world problems and demonstrating AI capabilities.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="https://github.com/Siddhu290/Machine_Learning" target="_blank" class="cta-button primary">
+                                <i class="fab fa-github mr-2"></i>
+                                Explore Collection
+                            </a>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fab fa-python mr-1"></i>
+                                    Python
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-brain mr-1"></i>
+                                    AI/ML
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-100 to-teal-100 dark:from-green-900 dark:to-teal-900 rounded-2xl p-8 text-center">
+                        <i class="fas fa-brain text-6xl text-green-500 mb-4"></i>
+                        <h4 class="text-xl font-semibold mb-2">AI & Machine Learning</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Comprehensive ML algorithms and implementations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white dark:bg-dark-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let's build something amazing together</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope text-neon-blue"></i>
+                        <div>
+                            <h3 class="font-semibold">Email</h3>
+                            <p class="text-gray-600 dark:text-gray-300">siddharth29m@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-github text-neon-purple"></i>
+                        <div>
+                            <h3 class="font-semibold">GitHub</h3>
+                            <p class="text-gray-600 dark:text-gray-300">github.com/Siddhu290</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin text-neon-blue"></i>
+                        <div>
+                            <h3 class="font-semibold">LinkedIn</h3>
+                            <p class="text-gray-600 dark:text-gray-300">linkedin.com/in/siddharth27m</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <form class="space-y-6">
+                        <div>
+                            <input type="text" placeholder="Your Name" class="contact-input">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Your Email" class="contact-input">
+                        </div>
+                        <div>
+                            <textarea rows="4" placeholder="Your Message" class="contact-input"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                        DevPortfolio
+                    </h3>
+                    <p class="text-gray-400">
+                        Creating innovative solutions and beautiful experiences through code.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="footer-link">About</a></li>
+                        <li><a href="#experience" class="footer-link">Experience</a></li>
+                        <li><a href="#projects" class="footer-link">GitHub Repos</a></li>
+                        <li><a href="projects.html" class="footer-link">All Projects</a></li>
+                        <li><a href="#edge-extensions" class="footer-link">Featured Projects</a></li>
+                        <li><a href="blog.html" class="footer-link">Blog</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/Siddhu290" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/siddharth27m" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="mine_Resume.pdf" download="Siddharth_Resume.pdf" class="social-link">
+                            <i class="fas fa-file-pdf"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="mine_Resume.pdf" download="Siddharth_Resume.pdf" class="cta-button secondary">
+                            <i class="fas fa-download mr-2"></i>
+                            Download Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Siddharth More. Built with ❤️ using Tailwind CSS and Three.js</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/three-scene.js"></script>
+    <script src="js/github-api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

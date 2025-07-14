@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - AI & Machine Learning Insights</title>
+    <meta name="description" content="Thoughts and insights on AI, machine learning, and technology">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-blue': '#00f3ff',
+                        'neon-purple': '#8b5cf6',
+                        'neon-pink': '#f472b6',
+                        'dark-bg': '#0f0f0f',
+                        'dark-card': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        'space': ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-space bg-white dark:bg-dark-bg text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-dark-bg/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                        DevPortfolio
+                    </a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="index.html#about" class="nav-link">About</a>
+                        <a href="index.html#experience" class="nav-link">Experience</a>
+                        <a href="index.html#projects" class="nav-link">GitHub Repos</a>
+                        <a href="projects.html" class="nav-link">All Projects</a>
+                        <a href="index.html#edge-extensions" class="nav-link">Featured Projects</a>
+                        <a href="blog.html" class="nav-link text-neon-blue">Blog</a>
+                        <a href="index.html#contact" class="nav-link">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                    AI & Tech Blog
+                </span>
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
+                Exploring the frontiers of artificial intelligence, machine learning, and emerging technologies
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="py-20 bg-white dark:bg-dark-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="AI Brain" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-neon-blue text-white px-3 py-1 rounded-full text-sm">AI</span>
+                            <span class="text-gray-500 text-sm ml-4">July 11, 2025</span>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-3 hover:text-neon-blue transition-colors">
+                            The Future of Emotional AI: Building Empathetic Systems
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Exploring how AI systems can understand and respond to human emotions, with insights from developing MoodMate.
+                        </p>
+                        <a href="#" class="text-neon-blue hover:text-neon-purple transition-colors font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 2 -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Hand Gesture" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-neon-purple text-white px-3 py-1 rounded-full text-sm">Computer Vision</span>
+                            <span class="text-gray-500 text-sm ml-4">July 8, 2025</span>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-3 hover:text-neon-blue transition-colors">
+                            Real-Time Hand Gesture Recognition with OpenCV
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            A deep dive into computer vision techniques for creating accessible interfaces through gesture recognition.
+                        </p>
+                        <a href="#" class="text-neon-blue hover:text-neon-purple transition-colors font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 3 -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Data Analysis" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-neon-pink text-white px-3 py-1 rounded-full text-sm">Data Science</span>
+                            <span class="text-gray-500 text-sm ml-4">July 5, 2025</span>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-3 hover:text-neon-blue transition-colors">
+                            Machine Learning Pipeline Optimization Techniques
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Best practices for building efficient and scalable machine learning pipelines in production environments.
+                        </p>
+                        <a href="#" class="text-neon-blue hover:text-neon-purple transition-colors font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 4 -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Neural Network" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Deep Learning</span>
+                            <span class="text-gray-500 text-sm ml-4">July 2, 2025</span>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-3 hover:text-neon-blue transition-colors">
+                            Building Neural Networks from Scratch in Python
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Understanding the fundamentals by implementing backpropagation and gradient descent without frameworks.
+                        </p>
+                        <a href="#" class="text-neon-blue hover:text-neon-purple transition-colors font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 5 -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Finance Dashboard" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm">FinTech</span>
+                            <span class="text-gray-500 text-sm ml-4">June 28, 2025</span>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-3 hover:text-neon-blue transition-colors">
+                            AI-Powered Personal Finance: Smart Budget Predictions
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            How machine learning can revolutionize personal finance management with intelligent spending insights.
+                        </p>
+                        <a href="#" class="text-neon-blue hover:text-neon-purple transition-colors font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 6 -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Technology Future" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm">Technology</span>
+                            <span class="text-gray-500 text-sm ml-4">June 25, 2025</span>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-3 hover:text-neon-blue transition-colors">
+                            The Intersection of AI and Web Development
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Exploring how artificial intelligence is transforming modern web development practices and user experiences.
+                        </p>
+                        <a href="#" class="text-neon-blue hover:text-neon-purple transition-colors font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center mt-12">
+                <nav class="flex space-x-2">
+                    <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-neon-blue hover:text-white transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="px-4 py-2 bg-neon-blue text-white rounded-lg">1</button>
+                    <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-neon-blue hover:text-white transition-colors">2</button>
+                    <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-neon-blue hover:text-white transition-colors">3</button>
+                    <button class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-neon-blue hover:text-white transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-gradient-to-r from-neon-blue to-neon-purple">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">Stay Updated</h2>
+            <p class="text-white/90 mb-8">Get the latest insights on AI, machine learning, and technology trends</p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 rounded-lg border-0 focus:ring-2 focus:ring-white/50">
+                <button class="px-6 py-3 bg-white text-neon-blue rounded-lg font-medium hover:bg-gray-100 transition-colors">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                        DevPortfolio
+                    </h3>
+                    <p class="text-gray-400">
+                        Exploring AI, machine learning, and innovative technology solutions.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="index.html#about" class="footer-link">About</a></li>
+                        <li><a href="index.html#projects" class="footer-link">Projects</a></li>
+                        <li><a href="blog.html" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/Siddhu290" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/siddharth27m" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" download class="social-link">
+                            <i class="fas fa-file-pdf"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 DevPortfolio. Built with ❤️ using Tailwind CSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script>
+        // Blog-specific animations
+        gsap.from('.blog-card', {
+            duration: 0.8,
+            y: 50,
+            opacity: 0,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '.blog-card',
+                start: 'top 80%'
+            }
+        });
+    </script>
+</body>
+</html>

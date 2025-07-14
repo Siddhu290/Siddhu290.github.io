@@ -1,0 +1,535 @@
+/* Custom Styles for Developer Portfolio */
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+}
+
+/* Navigation Styles */
+.nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-neon-blue dark:hover:text-neon-blue transition-colors duration-300;
+}
+
+.mobile-nav-link {
+    @apply block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-neon-blue hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300;
+}
+
+/* Button Styles */
+.cta-button {
+    @apply inline-flex items-center px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.cta-button.primary {
+    @apply bg-gradient-to-r from-neon-blue to-neon-purple text-white hover:from-neon-purple hover:to-neon-pink shadow-lg hover:shadow-xl;
+    box-shadow: 0 4px 20px rgba(0, 243, 255, 0.3);
+}
+
+.cta-button.primary:hover {
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.4);
+}
+
+.cta-button.secondary {
+    @apply bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-600 hover:border-neon-blue dark:hover:border-neon-blue;
+}
+
+/* Section Styles */
+.section-title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent;
+}
+
+.section-subtitle {
+    @apply text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto;
+}
+
+/* Tech Stack Cards */
+.tech-card {
+    @apply flex flex-col items-center p-6 bg-white dark:bg-dark-card rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group;
+    border: 1px solid transparent;
+}
+
+.tech-card:hover {
+    @apply transform -translate-y-2;
+    border-color: rgba(0, 243, 255, 0.5);
+    box-shadow: 0 10px 40px rgba(0, 243, 255, 0.2);
+}
+
+.tech-card i {
+    @apply text-4xl mb-3 transition-transform duration-300 group-hover:scale-110;
+}
+
+.tech-card span {
+    @apply text-sm font-medium text-gray-700 dark:text-gray-300;
+}
+
+/* Project Cards */
+.project-card {
+    @apply bg-white dark:bg-dark-card rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 group;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.project-card:hover {
+    @apply transform -translate-y-2;
+    border-color: rgba(0, 243, 255, 0.5);
+    box-shadow: 0 15px 50px rgba(0, 243, 255, 0.2);
+}
+
+.project-card h3 {
+    @apply text-xl font-semibold mb-3 text-gray-900 dark:text-white group-hover:text-neon-blue transition-colors duration-300;
+}
+
+.project-card p {
+    @apply text-gray-600 dark:text-gray-300 mb-4 line-clamp-3;
+}
+
+.project-meta {
+    @apply flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4;
+}
+
+.project-links {
+    @apply flex space-x-3;
+}
+
+.project-links a {
+    @apply inline-flex items-center px-3 py-1 rounded-md text-sm font-medium transition-colors duration-300;
+}
+
+.project-links a.primary {
+    @apply bg-neon-blue text-white hover:bg-blue-600;
+}
+
+.project-links a.secondary {
+    @apply text-neon-blue hover:text-blue-600;
+}
+
+/* Extension Cards */
+.extension-card {
+    @apply bg-white dark:bg-dark-card rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 text-center group;
+    border: 1px solid transparent;
+    backdrop-filter: blur(10px);
+}
+
+.extension-card:hover {
+    @apply transform -translate-y-2;
+    border-color: rgba(0, 243, 255, 0.5);
+    box-shadow: 0 15px 50px rgba(0, 243, 255, 0.2);
+}
+
+.extension-icon {
+    @apply mb-6 transform group-hover:scale-110 transition-transform duration-300;
+}
+
+.edge-install-btn {
+    @apply inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-300 text-sm font-medium;
+}
+
+.edge-install-btn:hover {
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+/* Contact Styles */
+.contact-item {
+    @apply flex items-center space-x-4;
+}
+
+.contact-item i {
+    @apply text-2xl w-8;
+}
+
+.contact-input {
+    @apply w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-neon-blue focus:border-transparent transition-all duration-300;
+}
+
+.contact-input:focus {
+    box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.1);
+}
+
+/* Footer Styles */
+.footer-link {
+    @apply text-gray-400 hover:text-neon-blue transition-colors duration-300;
+}
+
+.social-link {
+    @apply w-10 h-10 bg-gray-800 hover:bg-neon-blue rounded-lg flex items-center justify-center text-white transition-all duration-300 hover:scale-110;
+}
+
+/* Loading Skeletons */
+.project-skeleton {
+    @apply bg-gray-200 dark:bg-gray-700 rounded-xl h-64 animate-pulse;
+}
+
+/* Particles Background */
+#particles-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.dark #particles-container {
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+}
+
+/* 3D Container */
+#three-container {
+    pointer-events: none;
+}
+
+/* Glassmorphism Effect */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glow Effects */
+.glow {
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+}
+
+.glow-hover:hover {
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #2d2d2d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #00f3ff, #8b5cf6);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #8b5cf6, #f472b6);
+}
+
+/* Text Selection */
+::selection {
+    background: rgba(0, 243, 255, 0.3);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+    .section-title {
+        @apply text-2xl sm:text-3xl;
+    }
+    
+    .hero h1 {
+        @apply text-3xl sm:text-4xl;
+    }
+    
+    .tech-card {
+        @apply p-4;
+    }
+    
+    .tech-card i {
+        @apply text-3xl;
+    }
+    
+    .project-card,
+    .extension-card {
+        @apply p-4;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.6s ease;
+}
+
+.slide-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.6s ease;
+}
+
+.slide-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.scale-in {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s ease;
+}
+
+.scale-in.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Typing Animation */
+.typed-cursor {
+    @apply text-neon-blue;
+}
+
+/* Focus States */
+button:focus,
+a:focus {
+    outline: 2px solid rgba(0, 243, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* Loading States */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    100% {
+        left: 100%;
+    }
+}
+
+/* Utility Classes */
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.backdrop-blur-glass {
+    backdrop-filter: blur(20px);
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .section-title,
+    .bg-gradient-to-r {
+        background: none !important;
+        color: currentColor !important;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Blog Styles */
+.blog-card {
+    @apply bg-white dark:bg-dark-card rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group;
+    border: 1px solid transparent;
+}
+
+.blog-card:hover {
+    @apply transform -translate-y-2;
+    border-color: rgba(0, 243, 255, 0.5);
+    box-shadow: 0 15px 50px rgba(0, 243, 255, 0.2);
+}
+
+.blog-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-image img {
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-image img {
+    transform: scale(1.05);
+}
+
+.blog-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0, 243, 255, 0.1), rgba(139, 92, 246, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.blog-card:hover .blog-image::after {
+    opacity: 1;
+}
+
+/* Newsletter section */
+.newsletter-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* Filter Button Styles */
+.filter-btn {
+    @apply px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200;
+    @apply text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white;
+}
+
+.filter-btn.active {
+    @apply bg-neon-blue text-white;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+/* Enhanced Project Cards */
+.project-card {
+    @apply transition-all duration-300 hover:transform hover:scale-105;
+}
+
+.project-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.dark .project-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 243, 255, 0.1);
+}
+
+/* Gradient text animations */
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.gradient-text {
+    background: linear-gradient(-45deg, #00f3ff, #8b5cf6, #f472b6, #00f3ff);
+    background-size: 400% 400%;
+    animation: gradient-shift 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Skill tag animations */
+.skill-tag {
+    @apply inline-block px-3 py-1 rounded-full text-sm font-medium transition-all duration-300;
+    @apply bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300;
+    @apply hover:bg-neon-blue hover:text-white hover:scale-105;
+}
+
+/* Loading animations */
+.fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhanced hero animations */
+.hero-text {
+    animation: heroTextAnimation 1.2s ease-out forwards;
+}
+
+@keyframes heroTextAnimation {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    60% {
+        transform: translateY(-10px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Improved button styles */
+.cta-button.primary {
+    background: linear-gradient(135deg, #00f3ff, #8b5cf6);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button.primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button.primary:hover::before {
+    left: 100%;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .filter-btn {
+        @apply px-3 py-1 text-xs;
+    }
+    
+    .project-card {
+        @apply hover:scale-100; /* Disable hover scale on mobile */
+    }
+}

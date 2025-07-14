@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Let's Build Something Amazing</title>
+    <meta name="description" content="Get in touch for AI, machine learning, and software development collaborations">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-blue': '#00f3ff',
+                        'neon-purple': '#8b5cf6',
+                        'neon-pink': '#f472b6',
+                        'dark-bg': '#0f0f0f',
+                        'dark-card': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        'space': ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-space bg-white dark:bg-dark-bg text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-dark-bg/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-xl font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                        DevPortfolio
+                    </a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="index.html#about" class="nav-link">About</a>
+                        <a href="index.html#experience" class="nav-link">Experience</a>
+                        <a href="index.html#projects" class="nav-link">GitHub Repos</a>
+                        <a href="projects.html" class="nav-link">All Projects</a>
+                        <a href="index.html#edge-extensions" class="nav-link">Featured Projects</a>
+                        <a href="blog.html" class="nav-link">Blog</a>
+                        <a href="contact.html" class="nav-link text-neon-blue">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                    Let's Connect
+                </span>
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
+                Ready to collaborate on your next AI or machine learning project? Let's build something amazing together.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="py-20 bg-white dark:bg-dark-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6">Get In Touch</h2>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Whether you have a project in mind, want to discuss AI applications, or just want to say hello, 
+                            I'd love to hear from you. I'm always excited to work on innovative projects that push the 
+                            boundaries of technology.
+                        </p>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <div class="space-y-6">                    <div class="contact-item">
+                        <i class="fas fa-envelope text-neon-blue"></i>
+                        <div>
+                            <h3 class="font-semibold">Email</h3>
+                            <p class="text-gray-600 dark:text-gray-300">siddharth29m@gmail.com</p>
+                            <a href="mailto:siddharth29m@gmail.com" class="text-neon-blue hover:text-blue-600 text-sm">
+                                Send an email →
+                            </a>
+                        </div>
+                    </div>
+                        
+                        <div class="contact-item">
+                            <i class="fab fa-github text-neon-purple"></i>
+                            <div>
+                                <h3 class="font-semibold">GitHub</h3>
+                                <p class="text-gray-600 dark:text-gray-300">github.com/Siddhu290</p>
+                                <a href="https://github.com/Siddhu290" target="_blank" class="text-neon-blue hover:text-blue-600 text-sm">
+                                    View repositories →
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin text-neon-blue"></i>
+                            <div>
+                                <h3 class="font-semibold">LinkedIn</h3>
+                                <p class="text-gray-600 dark:text-gray-300">linkedin.com/in/siddharth27m</p>
+                                <a href="https://linkedin.com/in/siddharth27m" target="_blank" class="text-neon-blue hover:text-blue-600 text-sm">
+                                    Connect with me →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expertise Areas -->
+                    <div>
+                        <h3 class="font-semibold text-lg mb-4">Technical Skills</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag">Python (Advanced)</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Data Science</span>
+                            <span class="skill-tag">OpenCV</span>
+                            <span class="skill-tag">Pandas & NumPy</span>
+                            <span class="skill-tag">ERP Solutions</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">IoT Development</span>
+                        </div>
+                    </div>
+
+                    <!-- Resume Download -->
+                    <div class="bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 rounded-lg p-6">
+                        <h3 class="font-semibold text-lg mb-3">Download Resume</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4 text-sm">
+                            Get a detailed overview of my experience, skills, and projects in PDF format.
+                        </p>
+                        <a href="mine_Resume.pdf" download="Siddharth_Resume.pdf" class="cta-button primary inline-flex items-center">
+                            <i class="fas fa-download mr-2"></i>
+                            Download PDF Resume
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-gray-50 dark:bg-dark-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-semibold mb-6">Send a Message</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="firstName" class="block text-sm font-medium mb-2">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required 
+                                       class="contact-input w-full" placeholder="John">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-medium mb-2">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required 
+                                       class="contact-input w-full" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="contact-input w-full" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
+                            <select id="subject" name="subject" class="contact-input w-full">
+                                <option>AI/ML Project Collaboration</option>
+                                <option>Web Development Project</option>
+                                <option>Technical Consultation</option>
+                                <option>Job Opportunity</option>
+                                <option>General Inquiry</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required 
+                                      class="contact-input w-full resize-none" 
+                                      placeholder="Tell me about your project or how I can help..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="newsletter" name="newsletter" 
+                                       class="w-4 h-4 text-neon-blue bg-gray-100 border-gray-300 rounded focus:ring-neon-blue focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-600 dark:text-gray-300">
+                                    Subscribe to updates about new projects and blog posts
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="cta-button primary w-full" id="submit-btn">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="success-message" class="hidden mt-6 p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-lg">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        Thank you for your message! I'll get back to you soon.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-600 dark:text-gray-300">Quick answers to common questions</p>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white dark:bg-dark-card rounded-lg p-6">
+                    <h3 class="font-semibold mb-2">What types of projects do you work on?</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        I specialize in AI and machine learning projects, including computer vision, sentiment analysis, 
+                        neural networks, and web applications. I'm also experienced in full-stack development and data science.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-dark-card rounded-lg p-6">
+                    <h3 class="font-semibold mb-2">How long does it typically take to respond?</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        I usually respond to emails within 24-48 hours. For urgent inquiries, please mention it in the subject line.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-dark-card rounded-lg p-6">
+                    <h3 class="font-semibold mb-2">Do you offer consultation services?</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Yes! I provide technical consultations for AI/ML projects, architecture reviews, and technology strategy discussions.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-dark-card rounded-lg p-6">
+                    <h3 class="font-semibold mb-2">Are you available for full-time opportunities?</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        I'm always open to discussing exciting opportunities. Please reach out with details about the role and company.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">
+                        DevPortfolio
+                    </h3>
+                    <p class="text-gray-400">
+                        Creating innovative AI solutions and beautiful experiences through code.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html#about" class="footer-link">About</a></li>
+                        <li><a href="projects.html" class="footer-link">Projects</a></li>
+                        <li><a href="blog.html" class="footer-link">Blog</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/Siddhu290" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/siddharth27m" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="mailto:siddharth29m@gmail.com" class="social-link">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 DevPortfolio. Built with ❤️ using Tailwind CSS and modern web technologies</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const successMessage = document.getElementById('success-message');
+            
+            // Simulate form submission
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Sent!';
+                successMessage.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Send Message';
+                    submitBtn.disabled = false;
+                    this.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // Form validation
+        const inputs = document.querySelectorAll('.contact-input');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.hasAttribute('required') && !this.value.trim()) {
+                    this.classList.add('border-red-500');
+                } else {
+                    this.classList.remove('border-red-500');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

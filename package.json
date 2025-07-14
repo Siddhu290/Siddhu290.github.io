@@ -1,0 +1,67 @@
+{
+  "name": "developer-portfolio-website",
+  "version": "1.0.0",
+  "description": "A modern, visually stunning developer portfolio website with 3D animations, GitHub API integration, and Microsoft Edge extension showcase",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "build": "echo 'No build process needed for static site'",
+    "deploy": "echo 'Deploy to your preferred hosting platform'"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "website",
+    "three.js",
+    "gsap",
+    "tailwind",
+    "github-api",
+    "edge-extensions",
+    "3d-animations",
+    "modern-ui",
+    "responsive",
+    "dark-mode",
+    "webgl",
+    "frontend",
+    "javascript",
+    "html5",
+    "css3"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "url": "https://your-portfolio.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/developer-portfolio-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/developer-portfolio-website/issues"
+  },
+  "homepage": "https://yourusername.github.io/developer-portfolio-website",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "contributors": [
+    {
+      "name": "Your Name",
+      "email": "your.email@example.com"
+    }
+  ],
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/yourusername"
+  }
+}
