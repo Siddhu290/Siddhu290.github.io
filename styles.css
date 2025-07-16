@@ -136,6 +136,15 @@ body {
     box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
 }
 
+/* Testimonial Styles */
+.testimonial-card {
+    @apply bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
 /* Contact Styles */
 .contact-item {
     @apply flex items-center space-x-4;
@@ -146,11 +155,58 @@ body {
 }
 
 .contact-input {
-    @apply w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-neon-blue focus:border-transparent transition-all duration-300;
+    @apply w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-neon-blue focus:border-transparent transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400;
 }
 
 .contact-input:focus {
     box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.1);
+}
+
+/* Ensure autofill text is visible */
+.contact-input:-webkit-autofill,
+.contact-input:-webkit-autofill:hover,
+.contact-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #1f2937 !important;
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* Dark mode autofill styling */
+.dark .contact-input:-webkit-autofill,
+.dark .contact-input:-webkit-autofill:hover,
+.dark .contact-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0px 1000px #1f2937 inset !important;
+}
+
+/* Additional form input fixes for better visibility */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+    color: #1f2937 !important;
+    background-color: #ffffff !important;
+}
+
+.dark input[type="text"],
+.dark input[type="email"], 
+.dark input[type="tel"],
+.dark textarea,
+.dark select {
+    color: #ffffff !important;
+    background-color: #1f2937 !important;
+}
+
+/* Ensure select options are visible */
+select option {
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+.dark select option {
+    background-color: #1f2937;
+    color: #ffffff;
 }
 
 /* Footer Styles */

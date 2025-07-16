@@ -98,20 +98,76 @@
     <!-- Projects Grid -->
     <section class="py-20 bg-white dark:bg-dark-bg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Filter Buttons -->
-            <div class="flex justify-center mb-12">
-                <div class="flex flex-wrap gap-2 p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="ai">AI/ML</button>
-                    <button class="filter-btn" data-filter="web">Web Dev</button>
-                    <button class="filter-btn" data-filter="python">Python</button>
-                    <button class="filter-btn" data-filter="javascript">JavaScript</button>
+            <!-- Search and Filter Section -->
+            <div class="mb-12">
+                <!-- Search Bar -->
+                <div class="max-w-md mx-auto mb-8">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="project-search" 
+                            placeholder="Search projects..." 
+                            class="w-full pl-10 pr-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-neon-blue focus:border-transparent transition-all duration-300 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+                        >
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <button id="clear-search" class="text-gray-400 hover:text-neon-blue transition-colors hidden">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex justify-center">
+                    <div class="flex flex-wrap gap-2 p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-th mr-1"></i>All
+                        </button>
+                        <button class="filter-btn" data-filter="ai">
+                            <i class="fas fa-brain mr-1"></i>AI/ML
+                        </button>
+                        <button class="filter-btn" data-filter="web">
+                            <i class="fas fa-globe mr-1"></i>Web Dev
+                        </button>
+                        <button class="filter-btn" data-filter="python">
+                            <i class="fab fa-python mr-1"></i>Python
+                        </button>
+                        <button class="filter-btn" data-filter="javascript">
+                            <i class="fab fa-js mr-1"></i>JavaScript
+                        </button>
+                        <button class="filter-btn" data-filter="fullstack">
+                            <i class="fas fa-layer-group mr-1"></i>Full-Stack
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Counter -->
+                <div class="text-center mt-4">
+                    <p id="results-counter" class="text-gray-600 dark:text-gray-300">
+                        <span id="visible-count">0</span> of <span id="total-count">0</span> projects
+                    </p>
                 </div>
             </div>
 
             <!-- Projects Container -->
             <div id="detailed-projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Projects will be loaded dynamically -->
+            </div>
+
+            <!-- No Results Message -->
+            <div id="no-results" class="text-center py-12 hidden">
+                <div class="text-gray-400 mb-4">
+                    <i class="fas fa-search text-4xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">No projects found</h3>
+                <p class="text-gray-500 dark:text-gray-400">Try adjusting your search terms or filters</p>
+                <button id="reset-filters" class="mt-4 cta-button secondary">
+                    <i class="fas fa-refresh mr-2"></i>
+                    Reset Filters
+                </button>
             </div>
         </div>
     </section>
@@ -520,5 +576,9 @@
             return card;
         }
     </script>
+    
+    <!-- Additional Scripts -->
+    <script src="js/analytics.js"></script>
+    <script src="js/project-search.js"></script>
 </body>
 </html>

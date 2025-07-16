@@ -63,6 +63,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+
     <!-- Custom Styles -->
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -85,6 +94,7 @@
                         <a href="#projects" class="nav-link">GitHub Repos</a>
                         <a href="projects.html" class="nav-link">All Projects</a>
                         <a href="#edge-extensions" class="nav-link">Featured Projects</a>
+                        <a href="#testimonials" class="nav-link">Testimonials</a>
                         <a href="blog.html" class="nav-link">Blog</a>
                         <a href="contact.html" class="nav-link">Contact</a>
                     </div>
@@ -114,6 +124,7 @@
                 <a href="#projects" class="mobile-nav-link">GitHub Repos</a>
                 <a href="projects.html" class="mobile-nav-link">All Projects</a>
                 <a href="#edge-extensions" class="mobile-nav-link">Featured Projects</a>
+                <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
                 <a href="blog.html" class="mobile-nav-link">Blog</a>
                 <a href="contact.html" class="mobile-nav-link">Contact</a>
             </div>
@@ -549,6 +560,96 @@
         </div>
     </section>
 
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">What People Say</h2>
+                <p class="section-subtitle">Testimonials from colleagues and collaborators</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            A
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900 dark:text-white">Academic Supervisor</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">MET Institute of Engineering</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        "Siddharth demonstrates exceptional technical skills in AI and machine learning. His work on emotion-aware systems shows innovative thinking and strong implementation capabilities."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-neon-purple to-neon-pink rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            C
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900 dark:text-white">Team Colleague</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Indiba Business Solutions</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        "Working with Siddharth on ERP solutions has been amazing. His ability to bridge technical implementation with business requirements is outstanding."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-neon-pink to-neon-blue rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            M
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900 dark:text-white">Mentor</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">IBM SkillsBuild Program</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        "Siddharth's dedication to learning data analytics and machine learning is impressive. He consistently delivers high-quality work and shows great potential."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Testimonial CTA -->
+            <div class="text-center mt-12">
+                <p class="text-gray-600 dark:text-gray-300 mb-4">Worked with me? I'd love to hear your feedback!</p>
+                <a href="contact.html" class="cta-button secondary">
+                    <i class="fas fa-comment mr-2"></i>
+                    Share Your Experience
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" class="py-20 bg-white dark:bg-dark-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -666,6 +767,7 @@
     <script src="js/animations.js"></script>
     <script src="js/three-scene.js"></script>
     <script src="js/github-api.js"></script>
+    <script src="js/analytics.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
